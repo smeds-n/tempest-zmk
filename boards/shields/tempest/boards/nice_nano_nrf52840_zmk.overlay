@@ -46,7 +46,7 @@
     clock-frequency = <100000>; // 400k corrupts on the long display jumpers
 
     ssd1306: oled@3c {
-        compatible = "solomon,ssd1306fb"; // SSD1315
+        compatible = "sinowealth,sh1106";
         reg = <0x3c>;
         width = <128>;
         height = <32>;
