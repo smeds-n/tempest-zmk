@@ -4,28 +4,60 @@
  * SPDX-License-Identifier: MIT
  */
 
+/*
+ * TEMPEST display wiring.
+ *
+ * The TEMPEST PCB routes the display connector to:
+ *   D9  = P1.06  (SCK  on nice!view / SCL on a 4-pin SSD1306 OLED)
+ *   D8  = P1.04  (MOSI on nice!view / SDA on a 4-pin SSD1306 OLED)
+ *   D10 = P0.09  (CS, unused by I2C panels)
+ *
+ * These are the pins thrly's PCB definition assigns (P8: MOSI, P9: SCK,
+ * P10: CS) and they are NOT the nice!view defaults, which is why they have to
+ * be set here rather than left to the shield.
+ *
+ * The panel fitted is a 4-pin SSD1306 I2C OLED, so the bus is TWI on those
+ * same two pins. If a nice!view (SPI) is ever fitted instead, replace this with
+ * the previous SPI definition using NRF_PSEL(SPIM_SCK/SPIM_MOSI) on 1,06/1,04.
+ */
+
 &pinctrl {
-    spi0_default: spi0_default {
+    i2c0_default: i2c0_default {
         group1 {
-            psels = <NRF_PSEL(SPIM_SCK, 1, 06)>, // D9, remapped from 0,20
-                    <NRF_PSEL(SPIM_MOSI, 1, 04)>,// D8, remaped from 0,17
-                    <NRF_PSEL(SPIM_MISO, 0, 25)>;
+            psels = <NRF_PSEL(TWIM_SCL, 1, 06)>, // D9, was SPIM_SCK
+                    <NRF_PSEL(TWIM_SDA, 1, 04)>; // D8, was SPIM_MOSI
         };
     };
-    spi0_sleep: spi0_sleep {
+    i2c0_sleep: i2c0_sleep {
         group1 {
-            psels = <NRF_PSEL(SPIM_SCK, 1, 06)>,
-                    <NRF_PSEL(SPIM_MOSI, 1, 04)>,
-                    <NRF_PSEL(SPIM_MISO, 0, 25)>;
+            psels = <NRF_PSEL(TWIM_SCL, 1, 06)>,
+                    <NRF_PSEL(TWIM_SDA, 1, 04)>;
             low-power-enable;
         };
     };
 };
 
-nice_view_spi: &spi0 {
-    compatible = "nordic,nrf-spim";
-    pinctrl-0 = <&spi0_default>;
-    pinctrl-1 = <&spi0_sleep>;
+&i2c0 {
+    status = "okay";
+    compatible = "nordic,nrf-twim";
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-1 = <&i2c0_sleep>;
     pinctrl-names = "default", "sleep";
-    cs-gpios = <&pro_micro 10 GPIO_ACTIVE_HIGH>; // remapped from &pro_micro 1
+    clock-frequency = <400000>;
+
+    ssd1306: oled@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <64>;
+        segment-remap;
+        com-invdir;
+        prechargep = <0x22>;
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &ssd1306;
+    };
 };
