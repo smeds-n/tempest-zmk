@@ -46,7 +46,7 @@
     clock-frequency = <400000>;
 
     ssd1306: oled@3c {
-        compatible = "solomon,ssd1306fb"; // panel is SSD1315, register compatible
+        compatible = "sinowealth,sh1106";
         reg = <0x3c>;
         width = <128>;
         height = <32>;
