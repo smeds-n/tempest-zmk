@@ -56,7 +56,8 @@
         multiplex-ratio = <31>; // 32 rows - 1 (0.91" 128x32 panel)
         segment-remap;
         com-invdir;
-        prechargep = <0xf1>; // matches the init sequence verified on the bench
+        com-sequential; // Zephyr reference config for 128x32
+        prechargep = <0x22>; // Zephyr 128x32 reference value
     };
 };
 
