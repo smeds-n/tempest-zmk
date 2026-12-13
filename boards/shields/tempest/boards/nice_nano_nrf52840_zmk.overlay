@@ -49,11 +49,11 @@
         compatible = "solomon,ssd1306fb"; // SSD1315 is register compatible
         reg = <0x3c>;
         width = <128>;
-        height = <64>;
+        height = <32>;
         segment-offset = <0>;
         page-offset = <0>;
         display-offset = <0>;
-        multiplex-ratio = <63>; // 64 rows - 1; use 31 for a 0.91" 128x32 panel
+        multiplex-ratio = <31>; // 32 rows - 1 (0.91" 128x32 panel)
         segment-remap;
         com-invdir;
         prechargep = <0x22>;
