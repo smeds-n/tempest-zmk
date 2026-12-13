@@ -14,12 +14,12 @@ layers:
   - MACRO
   - {t: S, h: ⌘}
   - {t: N, h: ⎇}
-  - {t: T, h: ⇧}
-  - {t: H, h: ⌃}
+  - {t: T, h: ⌃}
+  - {t: H, h: ⇧}
   - K
   - G
-  - {t: C, h: ⌃}
-  - {t: A, h: ⇧}
+  - {t: C, h: ⇧}
+  - {t: A, h: ⌃}
   - {t: E, h: ⎇}
   - {t: I, h: ⌘}
   - MACRO
@@ -33,9 +33,9 @@ layers:
   - {t: '''', s: '"'}
   - {t: ;, s: ':'}
   - {t: ., s: '>'}
-  - {t: ⇧, h: sticky}
+  - {t: ESC, h: utility}
   - {t: ⎵, h: nav, s: _}
-  - {t: ↹, h: utility}
+  - ↹
   - {t: ⏎, h: symbol}
   - {t: BSPC, h: number}
   - {t: DEL, h: number}
@@ -189,9 +189,9 @@ layers:
   - SCROLL ↓
   - SCROLL ↑
   - FORWARD
-  - BT CLR
+  - {t: BT CLR, type: held}
   - {t: ▽, type: trans}
-  - {type: held}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - LClk
   - RClk
@@ -228,9 +228,9 @@ layers:
   - {t: 'Meh+,', s: Meh+<}
   - {t: Meh+., s: Meh+>}
   - Meh+/
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
   - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}

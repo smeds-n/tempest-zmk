@@ -262,13 +262,13 @@
             //          ||  Q  |  W  |  E  |  R  |  T  ||                   ||  Y  |  U   |  I  |  O  |  P  || 
             //  [extra] ||  A  |  S  |  D  |  F  |  G  ||                   ||  H  |  J   |  K  |  L  |  ;  ||  [extra] 
             //          ||  Z  |  X  |  C  |  V  |  B  ||                   ||  N  |  M   |  ,  |  .  |  /  || 
-            //                               | SFT | SPC | TAB ||   || ENT | BSP | DEL |
+            //                               | ESC | SPC | TAB ||   || ENT | BSP | DEL |
 
             bindings = <
              &kp V         &kp R            &kp D              &kp B         &kp Q      &kp COMMA      &kp P            &kp O               &kp U            &kp Y
-&macro_left  &bhm LMETA S  &bhm LEFT_ALT N  &bhm LEFT_SHIFT T  &bhm LCTRL H  &kp K      &kp G      &bhm RCTRL C     &bhm RIGHT_SHIFT A  &bhm LEFT_ALT E  &bhm LMETA I  &macro_right
+&macro_left  &bhm LMETA S  &bhm LEFT_ALT N  &bhm LCTRL T  &bhm LEFT_SHIFT H  &kp K      &kp G      &bhm RIGHT_SHIFT C     &bhm RCTRL A  &bhm LEFT_ALT E  &bhm LMETA I  &macro_right
              &kp Z         &kp X            &kp M              &kp L         &kp J      &kp W      &kp F            &kp APOS           &kp SEMI          &kp DOT
-                                            &sk RIGHT_SHIFT          &underspace   &lt 4 TAB  &lt 2 RET  &lt 3 BSPC  &lt 3 DEL
+                                            &lt 4 ESC  &underspace   &kp TAB  &lt 2 RET  &lt 3 BSPC  &lt 3 DEL
             >;
         };
 
