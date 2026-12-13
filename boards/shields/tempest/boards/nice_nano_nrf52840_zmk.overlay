@@ -43,10 +43,10 @@
     pinctrl-0 = <&i2c0_default>;
     pinctrl-1 = <&i2c0_sleep>;
     pinctrl-names = "default", "sleep";
-    clock-frequency = <400000>;
+    clock-frequency = <100000>; // 400k corrupts on the long display jumpers
 
     ssd1306: oled@3c {
-        compatible = "sinowealth,sh1106";
+        compatible = "solomon,ssd1306fb"; // SSD1315
         reg = <0x3c>;
         width = <128>;
         height = <32>;
