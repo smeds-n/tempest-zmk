@@ -1,18 +1,12 @@
 # Use the keymap-drawer ZMK user config workflow
 # https://github.com/caksoylar/keymap-drawer#setting-up-an-automated-drawing-workflow
+#
+# NOTE: automatic runs are disabled. config/tempest.keymap is now a macro-based
+# Miryoku keymap (miryoku/miryoku.dtsi), which keymap-drawer cannot parse, so the
+# drawing would fail on every push. Run manually if/when a drawing is wanted.
 name: Draw ZMK keymaps
 on:
   workflow_dispatch: # can be triggered manually
-  push: # automatically run on changes to following paths
-    paths:
-      - "config/*.keymap"
-      - "config/*.dtsi"
-      - "boards/shields/*/*.dtsi"
-      - "keymap_drawer.config.yaml"
-      - "boards/shields/*/*.json"
-      - ".github/workflows/draw-keymaps.yml"
-      - "images/keymap-img/keymap_drawer.config.yaml"
-      # - 'boards/*/*/*.keymap'
 
 jobs:
   draw:
